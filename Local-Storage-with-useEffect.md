@@ -1,7 +1,9 @@
 # useEffect
 
-`const appState = localStorage.getItem('appWithHooks')`
+`const APP_KEY = 'appWithHooks'`
 
-`const initialState = appState ? JSON.parse(appState) : { foo: [], bar: [] }`
+`const appState: String = localStorage.getItem(APP_KEY)`
 
-`useEffect(() => { localStorage.setItem('appWithHooks', JSON.stringify(state)) }, [state])`
+`const initialState: Object = appState ? JSON.parse(appState) : { foo: [], bar: [] }`
+
+`useEffect(() => { localStorage.setItem(APP_KEY, JSON.stringify(state)) }, [state])`
