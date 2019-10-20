@@ -26,6 +26,8 @@
 
 `const [state, dispatch] = useReducer(reducer, initialArgs, initialize)`
 
+`dispatch({ type: 'ACTION_TYPE', baz })`
+
 
 
 
