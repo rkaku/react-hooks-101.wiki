@@ -36,7 +36,7 @@
 
 # Redux with Hooks
 
-`combineReducers({ foo, bar, baz })`
+`export default combineReducers({ foo, bar, baz })`
 
 `const [state, dispatch] = useReducer(reducer, Object, initialize)`
 
