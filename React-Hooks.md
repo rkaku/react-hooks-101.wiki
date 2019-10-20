@@ -1,8 +1,10 @@
 # useState
 
-`const [state , setState] = useState(props);`
+`const [state , setState] = useState(props)`
 
 `const { foo, bar } = state`
+
+`const [baz, setBaz] = useState(initialState)`
 
 `const reset = () => { setState(props) }`
 
@@ -18,8 +20,9 @@
 
 `useEffect(() => { console.log(('callback for foo') }, [foo])`
 
-# use
+# useReducer
 
+`const [state, dispatch] = useReducer(reducer, [], init)`
 
 
 
