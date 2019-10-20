@@ -6,9 +6,10 @@
 
 `const reset = () => { setState(props) }`
 
-`<input value={ foo } onChange={ e => setState({ ...state, foo: e.target.value }) />`
+`<button onClick={ () => setState({ ...state, bar: foo + 1 })>+1</button>` 
 
-`<button onClick={ () => setState({ ...state, bar: bar + 1 })>+1</button>` 
+`<input value={ bar } onChange={ e => setState({ ...state, bar: e.target.value }) />`
 
-# 
+# useEffect
+
 ``
