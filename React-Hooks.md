@@ -30,7 +30,9 @@
 
 # useContext
 
-`const value = useContext(AppContext)`
+`<AppContext.Provider value={{ state, dispatch }}>`
+
+`const { state, dispatch } = useContext(AppContext)`
 
 
 
