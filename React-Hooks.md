@@ -12,6 +12,8 @@
 
 `<input value={ bar } onChange={ e => setState({ ...state, bar: e.target.value }) />`
 
+`<input value={ baz } onChange={ e => setBaz({ e.target.value }) />`
+
 # useEffect
 
 `useEffect(() => { console.log(('componentDidMount or componentDidUpdate') })`
@@ -22,7 +24,7 @@
 
 # useReducer
 
-`const [state, dispatch] = useReducer(reducer, [], init)`
+`const [state, dispatch] = useReducer(reducer, initialArgs, initialize)`
 
 
 
