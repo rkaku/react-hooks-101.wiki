@@ -28,6 +28,9 @@
 
 `dispatch({ type: 'ACTION_TYPE', baz })`
 
+# useContext
+
+`const value = useContext(AppContext)`
 
 
 
