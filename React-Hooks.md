@@ -40,3 +40,7 @@
 
 `const [state, dispatch] = useReducer(reducer, Object, initialize)`
 
+# useQuery
+
+`const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES })`
+
