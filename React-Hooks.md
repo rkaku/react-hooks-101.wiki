@@ -42,5 +42,10 @@
 
 # useQuery
 
+`<ApolloProvider client={ client }>`
+
 `const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES })`
 
+# useMutation
+
+``
