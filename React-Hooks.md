@@ -38,7 +38,7 @@
 
 `export default combineReducers({ foo, bar, baz })`
 
-`const [state, dispatch] = useReducer(reducer, Object, initialize)`
+`const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)`
 
 # useQuery
 
