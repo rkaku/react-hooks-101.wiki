@@ -114,6 +114,12 @@ const [addTodo, { data }] = useMutation(ADD_TODO);
   }}
 >
   <input ref={ node => input = node } />
-  <button type="submit">Add Todo</button>
-</form>
+```
+
+```
+const { loading, error, data } = useQuery(GET_TODOS)
+const [updateTodo] = useMutation(UPDATE_TODO)
+
+
+updateTodo({ variables: { id, type: input.value } })
 ```
