@@ -38,7 +38,9 @@
 
 `import combineReducers from 'redux'`
 
-`export default combineReducers({ foo, bar, baz })`
+`import foo from './foo'`
+
+`export default combineReducers({ foo })`
 
 `const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)`
 
