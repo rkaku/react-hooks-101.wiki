@@ -240,3 +240,121 @@ client.writeQuery({
   }
 })
 ```
+
+# fetchMore
+
+```
+const FEED_QUERY = gql`
+  query Feed($type: FeedType!, $offset: Int, $limit: Int) {
+    currentUser {
+      login
+    }
+    feed(type: $type, offset: $offset, limit: $limit) {
+      id
+      # ...
+    }
+  }
+`;
+
+const FeedWithData = ({ match }) => (
+  <Query
+    query={FEED_QUERY}
+    variables={{
+      type: match.params.type.toUpperCase() || "TOP",
+      offset: 0,
+      limit: 10
+    }}
+    fetchPolicy="cache-and-network"
+  >
+    {({ data, fetchMore }) => (
+      <Feed
+        entries={data.feed || []}
+        onLoadMore={() =>
+          fetchMore({
+            variables: {
+              offset: data.feed.length
+            },
+            updateQuery: (prev, { fetchMoreResult }) => {
+              if (!fetchMoreResult) return prev
+              return Object.assign({}, prev, {
+                feed: [...prev.feed, ...fetchMoreResult.feed]
+              });
+            }
+          })
+        }
+      />
+    )}
+  </Query>
+)
+```
+
+# @connection
+
+```
+const query = gql`
+  query Feed($type: FeedType!, $offset: Int, $limit: Int) {
+    feed(type: $type, offset: $offset, limit: $limit) @connection(key: "feed", filter: ["type"]) {
+      ...FeedEntry
+    }
+  }
+`
+
+
+client.writeQuery({
+  query: gql`
+    query Feed($type: FeedType!) {
+      feed(type: $type) @connection(key: "feed", filter: ["type"]) {
+        id
+      }
+    }
+  `,
+  variables: {
+    type: "top",
+  },
+  data: {
+    feed: [],
+  },
+})
+```
+
+# cacheRedirects
+
+```
+query ListView {
+  books {
+    __typename
+    id
+    title
+    abstract
+  }
+}
+
+
+query DetailView {
+  book(id: $id) {
+    __typename
+    id
+    title
+    abstract
+  }
+}
+
+
+const cache = new InMemoryCache({
+  cacheRedirects: {
+    Query: {
+      book: (_, args, { getCacheKey }) =>
+        getCacheKey({ __typename: 'Book', id: args.id })
+    }
+  }
+})
+
+
+cacheRedirects: {
+  Query: {
+    books: (_, args, { getCacheKey }) =>
+      args.ids.map(id =>
+        getCacheKey({ __typename: 'Book', id: id }))
+  }
+}
+```
