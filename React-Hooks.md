@@ -24,7 +24,7 @@
 
 # useReducer
 
-`const [state, dispatch] = useReducer(reducer, initialArgs, initialize)`
+`const [state, dispatch] = useReducer(reducer, initialArgs, initializeMethod)`
 
 `dispatch({ type: 'ACTION_TYPE', baz })`
 
@@ -35,6 +35,8 @@
 `const { state, dispatch } = useContext(AppContext)`
 
 # Redux with Hooks
+
+`import combineReducers from 'redux'`
 
 `export default combineReducers({ foo, bar, baz })`
 
