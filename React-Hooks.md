@@ -1,38 +1,48 @@
 # useState
 
-`const [state , setState] = useState(props)`
+```
+const [state , setState] = useState(props)
 
-`const { foo, bar } = state`
+const { foo, bar } = state
 
-`const [baz, setBaz] = useState(initialState)`
+const [baz, setBaz] = useState(initialState)
 
-`const reset = () => { setState(props) }`
+const reset = () => { setState(props) }
 
-`<button onClick={ () => setState({ ...state, foo: foo + 1 })>+1</button>` 
+<button onClick={ () => setState({ ...state, foo: foo + 1 })>+1</button>
 
-`<input value={ bar } onChange={ e => setState({ ...state, bar: e.target.value }) />`
+<input value={ bar } onChange={ e => setState({ ...state, bar: e.target.value }) />
 
-`<input value={ baz } onChange={ e => setBaz({ e.target.value }) />`
+<input value={ baz } onChange={ e => setBaz({ e.target.value }) />
+```
 
 # useEffect
 
-`useEffect(() => { console.log(('componentDidMount or componentDidUpdate') })`
+```
+useEffect(() => { console.log(('componentDidMount or componentDidUpdate') })
 
-`useEffect(() => { console.log(('componentDidMount') }, [])`
+useEffect(() => { console.log(('componentDidMount') }, [])
 
-`useEffect(() => { console.log(('callback for foo') }, [foo])`
+useEffect(() => { console.log(('callback for foo') }, [foo])
+```
 
 # useReducer
 
-`const [state, dispatch] = useReducer(reducer, initialArgs, initializeMethod)`
+```
+const [state, dispatch] = useReducer(reducer, initialArgs, initializeMethod)
 
-`dispatch({ type: 'ACTION_TYPE', baz })`
+
+dispatch({ type: 'ACTION_TYPE', baz })
+```
 
 # useContext
 
-`<AppContext.Provider value={{ state, dispatch }}>`
+```
+<AppContext.Provider value={{ state, dispatch }}>
 
-`const { state, dispatch } = useContext(AppContext)`
+
+const { state, dispatch } = useContext(AppContext)
+```
 
 # Redux with Hooks
 
@@ -44,30 +54,39 @@ import foo from './foo'
 export default combineReducers({ foo })
 ```
 
-`const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)`
+```
+const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)
 
-`state => => => state.foo`
+state => => => state.foo
+```
 
 # useQuery
 
 `<ApolloProvider client={ client }>`
 
-`const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })`
+```
+const { loading, error, data } = 
+
+  useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })
+```
 
 ```
 const { loading, error, data, refetch, networkStatus } = 
-  useQuery(GraphQL, { variables: QUERY_VARIABLES, notifyOnNetworkStatusChange: true })
-```
 
-```
+  useQuery(GraphQL, { variables: QUERY_VARIABLES, notifyOnNetworkStatusChange: true })
+
+
 if (networkStatus === 4) return 'Refetching!'
 
 if (loading) return null
 
 if (error) return `Error! ${error}`
+
+
+<button onClick={() => refetch()}>Refetch!</button>
 ```
 
-`<button onClick={() => refetch()}>Refetch!</button>`
+`const [getDog, { loading, data }] = useLazyQuery(GET_DOG_PHOTO)`
 
 # useMutation
 
