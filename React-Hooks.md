@@ -66,7 +66,7 @@ export default combineReducers({ foo })
 ```
 const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)
 
-state => => => state.foo
+× state => => => ○ state.foo
 ```
 
 # useQuery
