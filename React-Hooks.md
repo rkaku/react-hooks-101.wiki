@@ -7,6 +7,7 @@ const { foo, bar } = state
 
 const [baz, setBaz] = useState(initialState)
 
+
 const reset = () => { setState(props) }
 
 <button onClick={ () => setState({ ...state, foo: foo + 1 })>+1</button>
@@ -86,8 +87,33 @@ if (error) return `Error! ${error}`
 <button onClick={() => refetch()}>Refetch!</button>
 ```
 
-`const [getDog, { loading, data }] = useLazyQuery(GET_DOG_PHOTO)`
+```
+const [dog, setDog] = useState(null)
+const [getDog, { loading, data }] = useLazyQuery(GET_DOG_PHOTO)
+
+
+if (data && data.dog) setDog(data.dog);
+
+
+{dog && <img src={dog.displayImage} />}
+<button onClick={() => getDog({ variables: { breed: 'bulldog' } })}>
+```
 
 # useMutation
 
-``
+```
+let input
+const [addTodo, { data }] = useMutation(ADD_TODO);
+
+
+<form
+  onSubmit={event => {
+    event.preventDefault()
+    addTodo({ variables: { type: input.value } })
+    input.value = ''
+  }}
+>
+  <input ref={ node => input = node } />
+  <button type="submit">Add Todo</button>
+</form>
+```
