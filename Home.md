@@ -1,9 +1,9 @@
-Welcome to the react-hooks-101 wiki!
+Apollo Client (React)
 
-(Queries)[1]
+[Queries][1]
 
-[1]: https://www.apollographql.com/docs/react/data/queries/
+[1]: https://www.apollographql.com/docs/react/data/queries/ "https://www.apollographql.com/docs/react/data/queries/"
 
-(Mutations)[2]
+[Mutations][2]
 
-[2]: https://www.apollographql.com/docs/react/data/mutations/
+[2]: https://www.apollographql.com/docs/react/data/mutations/ "https://www.apollographql.com/docs/react/data/mutations/"
