@@ -126,6 +126,7 @@ const [addTodo, { data }] = useMutation(ADD_TODO);
   }}
 >
   <input ref={ node => input = node } />
+  <button type="submit">Add Todo</button>
 ```
 
 ```
@@ -150,7 +151,21 @@ const [addTodo] = useMutation(
 ```
 const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMutation(UPDATE_TODO)
 
-
 { mutationLoading && <p>Loading...</p> }
 { mutationError && <p>Error :( Please try again</p> }
+```
+
+
+```
+// variables
+
+{ [key: string]: any }
+
+// update
+
+(cache: DataProxy, mutationResult: FetchResult)
+
+// refetchQueries
+
+(mutationResult: FetchResult) => Array<{ query: DocumentNode, variables?: TVariables}>
 ```
