@@ -50,7 +50,7 @@
 
 `<ApolloProvider client={ client }>`
 
-`const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES })`
+`const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })`
 
 # useMutation
 
