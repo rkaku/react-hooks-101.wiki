@@ -36,7 +36,7 @@
 
 # Redux with Hooks
 
-`import combineReducers from 'redux'`
+`import { combineReducers } from 'redux'`
 
 `import foo from './foo'`
 
