@@ -134,3 +134,11 @@ const [addTodo] = useMutation(
       }
     }
 ```
+
+```
+const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMutation(UPDATE_TODO)
+
+
+{ mutationLoading && <p>Loading...</p> }
+{ mutationError && <p>Error :( Please try again</p> }
+```
