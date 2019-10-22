@@ -44,6 +44,8 @@
 
 `const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)`
 
+`state => => => state.foo`
+
 # useQuery
 
 `<ApolloProvider client={ client }>`
