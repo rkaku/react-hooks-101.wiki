@@ -52,6 +52,10 @@
 
 `const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })`
 
+`const { loading, error, data, refetch } = useQuery(GraphQL, { variables: QUERY_VARIABLES })`
+
+`<button onClick={() => refetch()}>Refetch!</button>`
+
 # useMutation
 
 ``
