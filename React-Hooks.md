@@ -30,7 +30,7 @@ useEffect(() => { console.log(('callback for foo') }, [foo])
 # useReducer
 
 ```
-const [state, dispatch] = useReducer(reducer, initialArgs, initializeMethod)
+const [state, dispatch] = useReducer(reducer, initialState, initializeMethod)
 
 
 dispatch({ type: 'ACTION_TYPE', baz })
@@ -58,15 +58,19 @@ const { state, dispatch } = useContext(AppContext)
 ```
 import { combineReducers } from 'redux'
 
-import foo from './foo'
+import fooReducer from './foo'
 
-export default combineReducers({ foo })
+export default combineReducers({ fooReducer })
 ```
 
 ```
 const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)
 
-× state => => => ○ state.foo
+× state => => => ○ state.fooReducer
+
+× initialState = {} or []
+
+○ initialStateObject = { fooReducer: {} }
 ```
 
 # useQuery
