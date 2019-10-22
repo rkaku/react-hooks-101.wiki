@@ -36,11 +36,13 @@
 
 # Redux with Hooks
 
-`import { combineReducers } from 'redux'`
+```
+import { combineReducers } from 'redux'
 
-`import foo from './foo'`
+import foo from './foo'
 
-`export default combineReducers({ foo })`
+export default combineReducers({ foo })
+```
 
 `const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)`
 
@@ -52,7 +54,18 @@
 
 `const { loading, error, data } = useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })`
 
-`const { loading, error, data, refetch } = useQuery(GraphQL, { variables: QUERY_VARIABLES })`
+```
+const { loading, error, data, refetch, networkStatus } = 
+  useQuery(GraphQL, { variables: QUERY_VARIABLES, notifyOnNetworkStatusChange: true })
+```
+
+```
+if (networkStatus === 4) return 'Refetching!'
+
+if (loading) return null
+
+if (error) return `Error! ${error}`
+```
 
 `<button onClick={() => refetch()}>Refetch!</button>`
 
