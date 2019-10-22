@@ -169,3 +169,74 @@ const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMuta
 
 (mutationResult: FetchResult) => Array<{ query: DocumentNode, variables?: TVariables}>
 ```
+
+# readFragment
+
+```
+const client = new ApolloClient({
+  ...,
+  cache: new InMemoryCache({
+    ...,
+    dataIdFromObject: object => object.id,
+  }),
+})
+```
+
+```
+const todo = client.readFragment({
+  id: '5',
+  fragment: gql`
+    fragment myTodo on Todo {
+      id
+      text
+      completed
+    }
+  `,
+})
+```
+
+# writeFragment
+
+```
+client.writeFragment({
+  id: '5',
+  fragment: gql`
+    fragment myTodo on Todo {
+      completed
+    }
+  `,
+  data: { 
+    completed: true
+  }
+})
+```
+
+```
+const query = gql`
+  query MyTodoAppQuery {
+    todos {
+      id
+      text
+      completed
+    }
+  }
+`
+
+// Get the current to-do list
+const data = client.readQuery({ query })
+
+const myNewTodo = {
+  id: '6',
+  text: 'Start using Apollo Client.',
+  completed: false,
+  __typename: 'Todo'
+}
+
+// Write back to the to-do list and include the new item
+client.writeQuery({
+  query,
+  data: {
+    todos: [...data.todos, myNewTodo],
+  }
+})
+```
