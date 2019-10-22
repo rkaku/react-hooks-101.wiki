@@ -39,6 +39,14 @@ dispatch({ type: 'ACTION_TYPE', baz })
 # useContext
 
 ```
+import { createContext } from 'react'
+
+const AppContext = createContext()
+
+export default AppContext
+```
+
+```
 <AppContext.Provider value={{ state, dispatch }}>
 
 
