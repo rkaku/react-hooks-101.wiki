@@ -1,3 +1,21 @@
+# useRef
+
+```
+const App = () => {
+
+  const input = useRef(null)
+
+  return (
+    <>
+      <input ref={ input }/>
+      <button onClick={() => { input.current.focus() }}>
+        Focus :)
+      </button>
+    </>
+  )
+}
+```
+
 # useState
 
 ```
