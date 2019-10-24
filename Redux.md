@@ -11,8 +11,12 @@ export = {
 ```
 import types from 'actionTypes'
 
-export const foo = (value: bar) => {
-  return { type: types.ACTION_TYPE, payload: { value } }
+export const increment = () => {
+  return { type: types.ACTION_TYPE }
+}
+
+export const setCount = (amount: number) => {
+  return { type: types.ACTION_TYPE, payload: { amount } }
 }
 ```
 
@@ -24,19 +28,22 @@ import * as creators from './actionCreators'
 import { CreatorsToActions } from './creatorsToActions'
 
 type State = {
-  foo: bar
+  count: number,
+  unit: string
 }
 
 type Actions = CreatorsToActions<typeof creators>
 
 const initialState = (injects?: Partial<State>): State {
-  return { baz: init, ...injects }
+  return { count: 0, unit: 'pt', ...injects }
 }
 
 const reducer(state: State, action: Actions): State {
  switch (action.type) {
    case types.ACTION_TYPE:
-     return { ...state, foo: state.bar + baz }
+     return { ...state, count: state.count + 1 }
+   case types.ACTION_TYPE:
+     return { ...state, count: action.payload.amount }
    default:
      throw new Error()
   }
@@ -45,8 +52,46 @@ const reducer(state: State, action: Actions): State {
 export { reducer, initialState }
 ```
 
+# creatorsToActions.ts
 
+```
+type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
+export type CreatorsToActions<T> = Unbox<ReturnTypes<T>>
+```
 
+# App.tsx
+
+```
+import React, { useReducer, useMemo, useCallback } from 'react'
+import { reducer, initialState } from './reducer'
+import { increment } from './actionsCreators'
+
+type Props = {
+  countLabel: string,
+  onClickIncrement: () => void
+}
+
+function Component: React.FC<Props>(props) {
+  return (
+    <>
+      bar: { props.countLabel }
+      <button onClick={ props.onClickIncrement }>:)</button>
+    </>
+  )
+}
+
+function Container: React.FC() {
+  const [state, dispatch] = useReducer(reducer, initialState({ count: 0 })
+  const countLabel =  useMemo(() => `${ state.count }`, [state])
+  const onClickIncrement = useCallback(() => dispatch(increment()), [])
+  return (
+    <Component
+      countLabel={countLabel}
+      onClickIncrement={onClickIncrement}
+    />
+
+export default Container
+```
 
 
 
