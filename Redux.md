@@ -74,7 +74,7 @@ type Props = {
 function Component: React.FC<Props>(props) {
   return (
     <>
-      bar: { props.countLabel }
+      Count: { props.countLabel }
       <button onClick={ props.onClickIncrement }>:)</button>
     </>
   )
@@ -86,16 +86,9 @@ function Container: React.FC() {
   const onClickIncrement = useCallback(() => dispatch(increment()), [])
   return (
     <Component
-      countLabel={countLabel}
-      onClickIncrement={onClickIncrement}
+      countLabel={ countLabel }
+      onClickIncrement={ onClickIncrement }
     />
 
 export default Container
 ```
-
-
-
-
-
-
-
