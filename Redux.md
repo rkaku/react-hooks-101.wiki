@@ -23,7 +23,7 @@ export const setCount = (amount: number) => {
 # reducer.ts
 actionTypes > rducer >> types
 
-actionCreators > reducer >> *
+actionCreators > reducer >> * ad creators
 
 createToActions > reducer >> { CreateToActions }
 ```
