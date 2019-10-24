@@ -1,3 +1,13 @@
+# Store
+
+```
+const selector = useSelector(state => state.selector)
+
+const dispatch = useDispatch()
+
+const store = useStore()
+```
+
 # useRef
 
 ```
