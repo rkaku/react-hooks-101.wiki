@@ -20,6 +20,13 @@ export const setCount = (amount: number) => {
 }
 ```
 
+# creatorsToActions.ts
+
+```
+type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
+export type CreatorsToActions<T> = Unbox<ReturnTypes<T>>
+```
+
 # reducer.ts
 actionTypes > rducer >> types
 
@@ -54,13 +61,6 @@ const reducer(state: State, action: Actions): State {
 }
 
 export { reducer, initialState }
-```
-
-# creatorsToActions.ts
-
-```
-type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
-export type CreatorsToActions<T> = Unbox<ReturnTypes<T>>
 ```
 
 # App.tsx
