@@ -7,7 +7,7 @@ export = {
 ```
 
 # actionCreators.ts
-actionTypes > actionCreators
+actionTypes > actionCreators >> types
 ```
 import types from 'actionTypes'
 
@@ -21,11 +21,11 @@ export const setCount = (amount: number) => {
 ```
 
 # reducer.ts
-actionTypes > rducer > types
+actionTypes > rducer >> types
 
-actionTypes >actionCreators > reducer > *
+actionCreators > reducer >> *
 
-createToActions > reducer { CreateToActions }
+createToActions > reducer >> { CreateToActions }
 ```
 import types from 'actionTypes'
 import * as creators from './actionCreators'
@@ -64,9 +64,9 @@ export type CreatorsToActions<T> = Unbox<ReturnTypes<T>>
 ```
 
 # App.tsx
-reducer > App { reducer, initialState }
+reducer > App >> { reducer, initialState }
 
-actionCreator > App > { increment }
+actionCreator > App >> { increment }
 ```
 import React, { useReducer, useMemo, useCallback } from 'react'
 import { reducer, initialState } from './reducer'
