@@ -1,7 +1,3 @@
-# Install
+# Yarn Add
 
-redux
-
-react-redux
-
-react-router-dom
+yarn add redux react-redux react-router-dom
