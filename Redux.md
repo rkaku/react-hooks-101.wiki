@@ -20,7 +20,7 @@ export const setCount = (amount: number) => {
 }
 ```
 
-# creatorsToActions.ts
+# creatorsTypes.ts
 
 ```
 type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
