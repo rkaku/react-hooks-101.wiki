@@ -20,11 +20,11 @@ export const setCount = (amount: number) => {
 }
 ```
 
-# creatorsTypes.ts
+# creatorsToActions.ts
 
 ```
 type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
-export type CreatorsToActions<T> = Unbox<ReturnTypes<T>>
+export type creatorsToActions<T> = Unbox<ReturnTypes<T>>
 ```
 
 # reducer.ts
@@ -32,18 +32,18 @@ actionTypes > rducer >> types
 
 actionCreators > reducer >> * as creators
 
-createToActions > reducer >> { CreateToActions }
+creatorsToActions > reducer >> { creatorsToActions }
 ```
 import types from 'actionTypes'
 import * as creators from './actionCreators'
-import { CreatorsToActions } from './creatorsToActions'
+import { creatorsToActions } from './creatorsToActions'
 
 type State = {
   count: number,
   unit: string
 }
 
-type Actions = CreatorsToActions<typeof creators>
+type Actions = creatorsToActions<typeof creators>
 
 const initialState = (injects?: Partial<State>): State {
   return { count: 0, unit: 'pt', ...injects }
