@@ -2,7 +2,8 @@
 
 ```
 export = {
-  ACTION_TYPE: 'ACTION_TYPE'
+  INCREMENT: 'INCREMENT',
+  SET_COUNT: 'SET_COUNT'
 } as const
 ```
 
@@ -12,11 +13,11 @@ actionTypes > actionCreators >> types
 import types from 'actionTypes'
 
 export const increment = () => {
-  return { type: types.ACTION_TYPE }
+  return { type: types.INCREMENT }
 }
 
 export const setCount = (amount: number) => {
-  return { type: types.ACTION_TYPE, payload: { amount } }
+  return { type: types.SET_COUNT, payload: { amount } }
 }
 ```
 
@@ -51,9 +52,9 @@ const initialState = (injects?: Partial<State>): State {
 
 const reducer(state: State, action: Actions): State {
  switch (action.type) {
-   case types.ACTION_TYPE:
+   case types.INCREMENT:
      return { ...state, count: state.count + 1 }
-   case types.ACTION_TYPE:
+   case types.SET_COUNT:
      return { ...state, count: action.payload.amount }
    default:
      throw new Error()
@@ -70,18 +71,20 @@ actionCreator > App >> { increment }
 ```
 import React, { useReducer, useMemo, useCallback } from 'react'
 import { reducer, initialState } from './reducer'
-import { increment } from './actionsCreators'
+import { increment, setCount } from './actionsCreators'
 
 type Props = {
   countLabel: string,
-  onClickIncrement: () => void
+  onClickIncrement: () => void,
+  reset: () => void
 }
 
 function Component: React.FC<Props>(props) {
   return (
     <>
       Count: { props.countLabel }
-      <button onClick={ props.onClickIncrement }>:)</button>
+      <button onClick={ props.onClickIncrement }>+1</button>
+      <button onClick={ props.reset }>:)</button>
     </>
   )
 }
@@ -89,11 +92,13 @@ function Component: React.FC<Props>(props) {
 function Container: React.FC() {
   const [state, dispatch] = useReducer(reducer, initialState({ count: 0 })
   const countLabel =  useMemo(() => `${ state.count }`, [state])
-  const onClickIncrement = useCallback(() => dispatch(increment()), [])
+  const onClickIncrement = useCallback(() => dispatch(increment()), [dispatch])
+  const reset = useCallback(() => dispatch(setCount(0), [dispatch])
   return (
     <Component
       countLabel={ countLabel }
       onClickIncrement={ onClickIncrement }
+      reset={ reset }
     />
 
 export default Container
