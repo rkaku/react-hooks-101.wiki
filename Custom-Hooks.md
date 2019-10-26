@@ -23,6 +23,28 @@ const React = (function() {
   }
 })()
 ```
+
+```
+function AppComp() {
+  const [age, setAge] = React.useState(21)
+  return {
+    render() {
+      console.log(age)
+    },
+    ageUp() {
+      setAge(age + 1)
+    }
+  }
+}
+```
+
+```
+let App
+App = React.render(AppComp)
+App.ageUp()
+React.render(AgeComp)
+```
+
 # useState
 
 ```
