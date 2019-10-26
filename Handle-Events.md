@@ -67,9 +67,11 @@ event.key
   >
 }
 
-function keyPressHandle(event) {
+function keyPressHandle(event, index) {
   if (event.key === "Enter") {
     setEditable(!editable)
+    const copyList = [...list]
+    copyList[index].name = event.target.value
   }
 }
 ```
