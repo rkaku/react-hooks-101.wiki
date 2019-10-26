@@ -4,6 +4,25 @@
 const [list, setList] = useState(initList)
 ```
 
+# Bind
+
+```
+const [name, setName] = useState("")
+<form onSubmit=
+  <span>Name: </span>
+  <input
+    type="text"
+    value={ name }
+    onChange={ handleNameChange }
+  ></input>
+  <input type="submit" value="submit"></input>
+</form>
+```
+
+```
+
+```
+
 # Map
 
 ```
@@ -101,13 +120,14 @@ function useList(initialState) {
 const [list, removeItem, saveItem] = useList(initialState)
 ```
 
-# onChange onSubmit
+# Bind onChange onSubmit
 
 ```
 <form onSubmit={ handleSubmit }>
 
+<span>Foo: </span>
 <input
-  type={ text }
+  type="text"
   value={ foo }
   onChange={ handleFooChange }
 />
@@ -116,11 +136,13 @@ const [list, removeItem, saveItem] = useList(initialState)
   value={ bar }
   onChange={ handleBarChange }
 >
+  <option value="hoge">Hoge</option>
+  <option value="huga">Huga</option>
 ```
 
 ```
-const [foo, setFoo] = useState("defaultHoge")
-const [bar, setBar] = useState("defaultHuga")
+const [foo, setFoo] = useState("defaultFoo")
+const [bar, setBar] = useState("defaultBar")
 
 function submitHandle() {
 }
