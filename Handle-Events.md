@@ -184,20 +184,6 @@ function keyPressHandle(event) {
 # Forwarding refs
 
 ```
-function Input() {
-  return (
-    <input
-      ref={ refForward }
-      onKeyDown={ onKeyDownHandle }
-      placeholder={ placeholderLabel }
-      type="text"
-  )
-}
-
-React.forwardRef(Input)
-```
-
-```
 const fooRef = useRef(null)
 const barRef = useRef(null)
 
@@ -219,13 +205,28 @@ function fooKeyDownHandle(event) {
 </Input>
 ```
 
+
 ```
-const funcyRef = React.createRef()
-<FancyButton refForward={funcyRef}>Click me!</FancyButton>
+function Input() {
+  return (
+    <input
+      ref={ refForward }
+      onKeyDown={ onKeyDownHandle }
+      placeholder={ placeholderLabel }
+      type="text"
+  )
+}
+
+React.forwardRef(Input)
+```
+
+```
+const forwardingRef = React.createRef()
+<FancyButton forwardedRef={forwardingRef}>Click me!</FancyButton>
 
 
-const FancyButton = React.forwardRef((props, refForward) => (
-  <button ref={refForward} className="FancyButton">
+const FancyButton = React.forwardRef((props, forwardedRef) => (
+  <button ref={forwardedRef} className="FancyButton">
     {props.children}
   </button>
 ))
