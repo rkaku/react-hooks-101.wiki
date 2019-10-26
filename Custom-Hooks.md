@@ -1,3 +1,18 @@
+# useState
+
+```
+function useState(init) {
+  let _val = init
+
+  return [
+    _val,
+    (newVal) => {
+      _val = newVal
+    }
+  ]
+}
+```
+
 # useReducer
 
 ```
@@ -19,7 +34,7 @@ function useReducer(reducer, initialState) {
 
 ```
 
-# asynComponent.js
+# Component
 
 ```
 const { loading, error, data } = useAxios(GET)
