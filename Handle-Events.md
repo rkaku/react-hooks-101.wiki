@@ -76,7 +76,7 @@ function keyPressHandle(event, index) {
 }
 ```
 
-# useList
+# src/hooks/useList.js
 
 ```
 function useList(initialState) {
