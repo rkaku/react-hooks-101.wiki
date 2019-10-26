@@ -181,3 +181,43 @@ function keyPressHandle(event) {
 >Submit</button>
 ```
 
+# Forwarding refs
+
+```
+function Input() {
+  return (
+    <input
+      type="text"
+      placeholder={}
+      onKeyDown={ fooKeyDownHandle }
+  )
+}
+```
+
+```
+const fooRef = useRef(null)
+const barRef = useRef(null)
+
+useEffect(() => {
+  fooRef.current.focus()
+, []}
+
+function fooKeyDownHandle(event) {
+  if (event.key === "Enter") {
+    bar.current.focus()
+  }
+}
+
+<Input
+  ref={ fooRef }
+  fooKeyDownHandle={ fooKeyDownHandle }
+  placeholder=""
+>
+</Input>
+```
+
+
+
+
+
+
