@@ -8,7 +8,14 @@ const [list, setList] = useState(initList)
 
 ```
 list.map(value, index) => {
-  return <Item key={ index } item={ value } />
+  return (
+    <Item
+      key={ index }
+      item={ value }
+      filterHandle={ filterHandle }
+      editableHandle={ editableHandle }
+      keyPressHandle={ keyPressHandle }
+    />
 }
 ```
 
@@ -37,9 +44,39 @@ const [editable, setEditable] = useState(false)
   editable ? (
     <input type="text" defaultValue={ item.name } />
     ) : (
-    <h3 onDoubleClick={ onDoubleClick }>{ item.name }</h3>
-)}
+    <h3 onDoubleClick={ editableHandle }>{ item.name }</h3>
+  )
+}
+
+function editableHandle() {
+  setEditable(true)
+}
 ```
+
+# onKeyPress
+
+event.key
+
+```
+{
+  <input
+    type="text"
+    onKeyPress={ (event) => keyPressHandle(event, index) }
+    defaultValue={ item.name }
+  >
+}
+
+function keyPressHandle(event) {
+  if (event.key === "Enter") {
+    setEditable(false)
+  }
+}
+```
+
+
+
+
+
 
 
 
