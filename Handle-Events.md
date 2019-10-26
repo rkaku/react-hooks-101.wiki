@@ -14,4 +14,11 @@ const filteredList = list.filter(value, index) => {
 }
 ```
 
+# console.dir(event.target.foo)
+
+```
+const filteredList = list.filter(value, index) => {
+  return value.foo !== event.target.foo
+```
+
 #
