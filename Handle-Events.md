@@ -229,9 +229,9 @@ function fooKeyDownHandle(event) {
 }
 
 <Input
-  ref={ forwardingRef }
   onKeyDownHandle={ fooKeyDownHandle }
   placeholderLabel={}
+  ref={ forwardingRef }
 >
 </Input>
 ```
@@ -241,9 +241,9 @@ function fooKeyDownHandle(event) {
 function Input({ onKeyDownHandle, placeholderLabel }, forwardedRef) {
   return (
     <input
-      ref={ forwardedRef }
       onKeyDown={ onKeyDownHandle }
       placeholder={ placeholderLabel }
+      ref={ forwardedRef }
       type="text"
   )
 }
