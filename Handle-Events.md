@@ -188,7 +188,7 @@ function Input() {
   return (
     <input
       ref={ ref }
-      placeholder={}
+      placeholder={ placeholderLabel }
       onKeyDown={ fooKeyDownHandle }
       type="text"
   )
@@ -214,7 +214,7 @@ function fooKeyDownHandle(event) {
 <Input
   ref={ fooRef }
   fooKeyDownHandle={ fooKeyDownHandle }
-  placeholder=""
+  placeholderLabel={}
 >
 </Input>
 ```
