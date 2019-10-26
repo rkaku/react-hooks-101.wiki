@@ -64,6 +64,19 @@ const [state, dispatch] = useReducer(reducer, initialState, initializeMethod)
 dispatch({ type: 'ACTION_TYPE', baz })
 ```
 
+```
+function useReducer(reducer, initialState) {
+  const [state, setState] = useState(initialState)
+
+  function dispatch(action) {
+    const nextState = reducer(state, action)
+    setState(nextState)
+  }
+
+  return [state, dispatch]
+}
+```
+
 # useContext
 
 ```
