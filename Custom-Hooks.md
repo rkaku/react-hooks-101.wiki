@@ -5,12 +5,18 @@
 ```
 
 # asynComponent.js
+
 ```
 const { loading, error, data } = useAxios(GET)
 
 if (loading) return 'Loading...'
 
 if (error) return `Error :( ${error}`
+```
+
+```
+  const [recipientID, setRecipientID] = useState(1)
+  const isRecipientOnline = useFriendStatus(recipientID)
 ```
 
 ```
