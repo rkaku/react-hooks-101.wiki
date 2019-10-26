@@ -238,7 +238,7 @@ function fooKeyDownHandle(event) {
 
 
 ```
-function Input() {
+function Input({ onKeyDownHandle, placeholderLabel }, forwardedRef) {
   return (
     <input
       ref={ forwardedRef }
