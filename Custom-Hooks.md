@@ -6,7 +6,7 @@
 
 # asynComponent.js
 ```
-const { loading, error, data } = useAxios()
+const { loading, error, data } = useAxios(GET)
 
 if (loading) return 'Loading...'
 
