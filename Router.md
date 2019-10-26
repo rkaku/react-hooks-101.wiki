@@ -18,11 +18,14 @@ function User({ match }) {
 # Link
 
 ```
+<BrouserRouter>
 <NavLink
   className="App-link"
   to="/" exact
   activeStyle={{ color: "green" }}
->Home</NavLink>
+>
+  Home
+</NavLink>
 ```
 
 
