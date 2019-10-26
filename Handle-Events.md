@@ -218,3 +218,15 @@ function fooKeyDownHandle(event) {
 >
 </Input>
 ```
+
+```
+const funcyRef = React.createRef()
+<FancyButton refForward={funcyRef}>Click me!</FancyButton>
+
+
+const FancyButton = React.forwardRef((props, refForward) => (
+  <button ref={refForward} className="FancyButton">
+    {props.children}
+  </button>
+))
+```
