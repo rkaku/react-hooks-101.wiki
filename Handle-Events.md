@@ -95,13 +95,3 @@ function useList(initialState) {
   }
 }
 ```
-
-```
-
-
-
-
-
-
-
-
