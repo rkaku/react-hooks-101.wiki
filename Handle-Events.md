@@ -28,4 +28,20 @@ const filteredList = list.filter(value) => {
 }
 ```
 
-#
+# onDoubleClick(event)
+
+```
+const [editable, setEditable] = useState(false)
+
+{
+  editable ? (
+    <input type="text" defaultValue={ item.name } />
+    ) : (
+    <h3 onDoubleClick={ onDoubleClick }>{ item.name }</h3>
+)}
+```
+
+
+
+
+
