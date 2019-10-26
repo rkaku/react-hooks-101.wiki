@@ -10,11 +10,12 @@ const [list, setList] = useState(initList)
 list.map(value, index) => {
   return (
     <Item
-      key={ index }
+      key={ `${ index }${ value.name }${ value.calorie }` }
       item={ value }
       filterHandle={ filterHandle }
       editableHandle={ editableHandle }
       keyPressHandle={ keyPressHandle }
+      index={ index }
     />
 }
 ```
@@ -68,7 +69,7 @@ event.key
 
 function keyPressHandle(event) {
   if (event.key === "Enter") {
-    setEditable(false)
+    setEditable(!editable)
   }
 }
 ```
