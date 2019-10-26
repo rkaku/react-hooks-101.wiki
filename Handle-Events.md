@@ -76,7 +76,27 @@ function keyPressHandle(event, index) {
 }
 ```
 
+# useList
 
+```
+function useList(initialState) {
+  const [list, setList] = useState(initialState)
+
+  return {
+    list,
+    removeItem(item) {
+      const filteredList = list.filter(value => value.name !== item)
+      setList(filteredList)
+    },
+    saveItem(index, newValue) {
+      const copyList = [...list]
+      copyList[index].name =b event.target.value
+    }
+  }
+}
+```
+
+```
 
 
 
