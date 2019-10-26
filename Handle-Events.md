@@ -11,6 +11,7 @@ list.map(value, index) => {
   return (
     <Item
       key={ `${ index }${ value.name }${ value.calorie }` }
+      // key={ Symbol() }
       item={ value }
       filterHandle={ filterHandle }
       editableHandle={ editableHandle }
@@ -184,8 +185,7 @@ function keyPressHandle(event) {
 # Forwarding refs
 
 ```
-const fooRef = useRef(null)
-const barRef = useRef(null)
+const forwardingRef = useRef(null)
 
 useEffect(() => {
   fooRef.current.focus()
@@ -198,7 +198,7 @@ function fooKeyDownHandle(event) {
 }
 
 <Input
-  refForward={ fooRef }
+  ref={ forwardingRef }
   onKeyDownHandle={ fooKeyDownHandle }
   placeholderLabel={}
 >
@@ -210,7 +210,7 @@ function fooKeyDownHandle(event) {
 function Input() {
   return (
     <input
-      ref={ refForward }
+      ref={ forwardedRef }
       onKeyDown={ onKeyDownHandle }
       placeholder={ placeholderLabel }
       type="text"
