@@ -187,7 +187,7 @@ function keyPressHandle(event) {
 function Input() {
   return (
     <input
-      ref={ ref }
+      ref={ fooRef }
       placeholder={ placeholderLabel }
       onKeyDown={ fooKeyDownHandle }
       type="text"
@@ -212,7 +212,7 @@ function fooKeyDownHandle(event) {
 }
 
 <Input
-  ref={ fooRef }
+  fooRef={ fooRef }
   fooKeyDownHandle={ fooKeyDownHandle }
   placeholderLabel={}
 >
