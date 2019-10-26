@@ -13,3 +13,15 @@ if (loading) return 'Loading...'
 if (error) return `Error :( ${error}`
 ```
 
+```
+const [dog, setDog] = useState(null)
+
+const [getDog, { loading, data }] = useLazyAxios(GET_DOG_PHOTO)
+
+
+if (data && data.dog) setDog(data.dog);
+
+{dog && <img src={dog.displayImage} />}
+
+<button onClick={() => getDog({ variables: { breed: 'bulldog' } })}>
+```
