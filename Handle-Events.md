@@ -222,7 +222,7 @@ React.forwardRef(Input)
 
 ```
 const forwardingRef = React.createRef()
-<FancyButton forwardedRef={forwardingRef}>Click me!</FancyButton>
+<FancyButton ref={forwardingRef}>Click me!</FancyButton>
 
 
 const FancyButton = React.forwardRef((props, forwardedRef) => (
