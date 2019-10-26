@@ -162,14 +162,14 @@ function keyPressHandle(event) {
 <input
   ref={ fooRef }
   onKeyDown={ keyPressHandle }
-  type={ text }
+  type="text"
   id="fooInput"
 />
 
 <input
   ref={ bazRef }
   onKeyDown={ keyPressHandle }
-　type={ checkbox }
+  type="checkbox"
   id="buzInput"
 />
 
@@ -187,11 +187,14 @@ function keyPressHandle(event) {
 function Input() {
   return (
     <input
-      type="text"
+      ref={ ref }
       placeholder={}
       onKeyDown={ fooKeyDownHandle }
+      type="text"
   )
 }
+
+React.forwardRef(Input)
 ```
 
 ```
@@ -215,9 +218,3 @@ function fooKeyDownHandle(event) {
 >
 </Input>
 ```
-
-
-
-
-
-
