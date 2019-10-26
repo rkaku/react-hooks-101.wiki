@@ -128,3 +128,56 @@ function handleFooChange(event) {
   setFoo(event.target.value)
 }
 ```
+
+# useRef
+
+```
+const fooRef = useRef()
+const barRef = useRef()
+const bazRef = useRef()
+const submitRef = useRef()
+
+useEffect(() => {
+  fooRef.current.focus()
+}, [])
+```
+
+```
+function keyPressHandle(event) {
+  if (event.keyCode === 13) {
+    if (event.targe.id === "fooInput") {
+      barRef.current.focus()
+    },
+    if (event.targe.id === "barInput") {
+      bazRef.current.focus()
+    },
+    if (event.targe.id === "buzInput") {
+      submitRef.current.focus()
+    }
+  }
+}
+```
+
+```
+<input
+  ref={ fooRef }
+  onKeyDown={ keyPressHandle }
+  type={ text }
+  id="fooInput"
+/>
+
+<input
+  ref={ bazRef }
+  onKeyDown={ keyPressHandle }
+　type={ checkbox }
+  id="buzInput"
+/>
+
+<button
+  ref={ submitRef }
+  onKeyDown={ keyPressHandle }
+  onSubmit={ submitHandle }
+  id="submitButton"
+>Submit</button>
+```
+
