@@ -1,3 +1,21 @@
+# Higher Order Component
+
+```
+const HigherOrderComponent = BaseComponent => props {
+  const addProps = { style: { color: "green" } }
+  const newProps = { ...props, ...addProps }
+  return <BaseComponent { ...newProps } />
+}
+```
+
+```
+const HigherOrderComponent = BaseComponent => props {
+  delete props.style
+  const newProps = { ...props }
+  return <BaseComponent { ...newProps } />
+}
+```
+
 # React
 
 ```
