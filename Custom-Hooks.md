@@ -93,7 +93,7 @@ function useReducer(reducer, initialState) {
 }
 ```
 
-# useAxios.js
+# useAxios
 
 ```
 
