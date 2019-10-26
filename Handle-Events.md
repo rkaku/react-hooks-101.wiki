@@ -1,3 +1,9 @@
+# App
+
+```
+const [list, setList] = useState(initList)
+```
+
 # Map
 
 ```
@@ -9,7 +15,7 @@ list.map(value, index) => {
 # Filter
 
 ```
-const filteredList = list.filter(value, index) => {
+const filteredList = list.filter(value) => {
   return value.calorie < 100
 }
 ```
@@ -17,8 +23,9 @@ const filteredList = list.filter(value, index) => {
 # console.dir(event.target.foo)
 
 ```
-const filteredList = list.filter(value, index) => {
+const filteredList = list.filter(value) => {
   return value.foo !== event.target.foo
+}
 ```
 
 #
