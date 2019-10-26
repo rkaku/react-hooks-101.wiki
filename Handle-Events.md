@@ -248,7 +248,8 @@ function Input({ onKeyDownHandle, placeholderLabel }, forwardedRef) {
   )
 }
 
-React.forwardRef(Input)
+const ForwardedInput = React.forwardRef(Input)
+export default ForwardedInput
 ```
 
 ```
