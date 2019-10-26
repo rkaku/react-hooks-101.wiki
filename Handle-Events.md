@@ -84,13 +84,13 @@ function useList(initialState) {
 
   return {
     list,
-    removeItem(item) {
-      const filteredList = list.filter(value => value.name !== item)
+    removeItem(foo) { // event.target.foo
+      const filteredList = list.filter(value => value.foo !== foo)
       setList(filteredList)
     },
-    saveItem(index, newValue) {
+    saveItem(index, newValue) { // event.target.value
       const copyList = [...list]
-      copyList[index].name =b event.target.value
+      copyList[index].foo = newValue 
     }
   }
 }
