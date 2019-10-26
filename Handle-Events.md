@@ -95,3 +95,7 @@ function useList(initialState) {
   }
 }
 ```
+
+```
+const [list, removeItem, saveItem] = useList(initialState)
+```
