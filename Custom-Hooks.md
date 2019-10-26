@@ -1,3 +1,28 @@
+# React
+
+```
+const React = (function() {
+  let _val
+
+  return {
+    render(Component) {
+      const Comp = Component()
+      Comp.render()
+
+      return Comp
+    },
+    useState(init) {
+      _val = _val || init
+
+      function setState(newVal) {
+        _val = newVal
+      }
+
+      return [_val, setState]
+    }
+  }
+})()
+```
 # useState
 
 ```
