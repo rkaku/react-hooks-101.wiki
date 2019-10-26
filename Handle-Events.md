@@ -99,3 +99,32 @@ function useList(initialState) {
 ```
 const [list, removeItem, saveItem] = useList(initialState)
 ```
+
+# onChange onSubmit
+
+```
+<form onSubmit={ handleSubmit }>
+
+<input
+  type={ text }
+  value={ foo }
+  onChange={ handleFooChange }
+/>
+
+<select
+  value={ bar }
+  onChange={ handleBarChange }
+>
+```
+
+```
+const [foo, setFoo] = useState("defaultHoge")
+const [bar, setBar] = useState("defaultHuga")
+
+function submitHandle() {
+}
+
+function handleFooChange(event) {
+  setFoo(event.target.value)
+}
+```
