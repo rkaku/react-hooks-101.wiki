@@ -1,26 +1,7 @@
-# App
+# List
 
 ```
 const [list, setList] = useState(initList)
-```
-
-# Bind
-
-```
-const [name, setName] = useState("")
-<form onSubmit=
-  <span>Name: </span>
-  <input
-    type="text"
-    value={ name }
-    onChange={ handleNameChange }
-  ></input>
-  <input type="submit" value="submit"></input>
-</form>
-```
-
-```
-
 ```
 
 # Map
@@ -149,6 +130,34 @@ function submitHandle() {
 
 function handleFooChange(event) {
   setFoo(event.target.value)
+}
+```
+
+# Form
+
+```
+<div className="form-field">
+  <span>Name</span>
+  <input type="text"></input>
+</div>
+<div className="form-field">
+  <span>Age</span>
+  <input type="text"></input>
+</div>
+<div className="form-field">
+  <span>Married</span>
+  <input type="checkbox"></input>
+</div>
+<button>Submit</button>
+```
+
+```
+.form-field {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 5px;
+  justify-content: space-between;
+  width: 300px;
 }
 ```
 
