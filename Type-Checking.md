@@ -1,3 +1,8 @@
+- pages
+- components
+- actions
+- contexts
+
 # Props
 
 ```jsx
