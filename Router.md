@@ -15,20 +15,33 @@ function User({ match }) {
 }
 ```
 
-# Link
+# NavLink
 
 ```
 <BrouserRouter>
 <NavLink
   className="App-link"
   to="/" exact
-  activeStyle={{ color: "green" }}
+  activeClassName="Link-active-style"
 >
   Home
 </NavLink>
 ```
 
+# Redirect
 
+```
+<Route
+  path="/user/:id" exact
+  render={({ match }) => {
+    return loggedIn ? (
+      <h1>{ match.params.id }</h1>
+    ) : (
+      <Render to="/" />
+    )
+  }}
+/>
+```
 
 
 
