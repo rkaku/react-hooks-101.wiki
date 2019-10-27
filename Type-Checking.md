@@ -54,6 +54,38 @@ type MyCompProps = {
 
 # TypeScript
 
-```tsx
+### create-react-app hogehoge --typescript
 
+```tsx
+interface MyCompInterface {
+  name: string
+}
+
+type MyCompType = {
+  name: string,
+  gender: "M" | "F",
+  isMarried?: boolean,
+  [key: string]: any
+}
+
+function MyComp({ name, gender, whatever }: MyCompType) {
+  return <div>{ name } : { gender } : { whatever }</div>
+}
 ```
+
+```tsx
+<MyComp
+  name="John"
+  gender="M"
+  whatever="true"
+/>
+```
+
+
+
+
+
+
+
+
+
