@@ -1,12 +1,12 @@
 # List
 
-```
+```jsx
 const [list, setList] = useState(initList)
 ```
 
 # Map
 
-```
+```jsx
 list.map(value, index) => {
   return (
     <Item
@@ -23,7 +23,7 @@ list.map(value, index) => {
 
 # Filter
 
-```
+```jsx
 const filteredList = list.filter(value) => {
   return value.calorie < 100
 }
@@ -31,7 +31,7 @@ const filteredList = list.filter(value) => {
 
 # console.dir(event.target.foo)
 
-```
+```jsx
 const filteredList = list.filter(value) => {
   return value.foo !== event.target.foo
 }
@@ -39,7 +39,7 @@ const filteredList = list.filter(value) => {
 
 # onDoubleClick(event)
 
-```
+```jsx
 const [editable, setEditable] = useState(false)
 
 {
@@ -59,7 +59,7 @@ function editableHandle() {
 
 event.key
 
-```
+```jsx
 {
   <input
     type="text"
@@ -79,7 +79,7 @@ function keyPressHandle(event, index) {
 
 # src/hooks/useList.js
 
-```
+```jsx
 function useList(initialState) {
   const [list, setList] = useState(initialState)
 
@@ -97,13 +97,13 @@ function useList(initialState) {
 }
 ```
 
-```
+```jsx
 const [list, removeItem, saveItem] = useList(initialState)
 ```
 
 # Bind onChange onSubmit
 
-```
+```jsx
 <form onSubmit={ handleSubmit }>
 
 <span>Foo: </span>
@@ -121,7 +121,7 @@ const [list, removeItem, saveItem] = useList(initialState)
   <option value="huga">Huga</option>
 ```
 
-```
+```jsx
 const [foo, setFoo] = useState("defaultFoo")
 const [bar, setBar] = useState("defaultBar")
 
@@ -135,7 +135,7 @@ function handleFooChange(event) {
 
 # Form
 
-```
+```jsx
 <div className="form-field">
   <span>Name</span>
   <input type="text"></input>
@@ -151,7 +151,7 @@ function handleFooChange(event) {
 <button>Submit</button>
 ```
 
-```
+```scss
 .form-field {
   display: flex;
   flex-direction: row;
@@ -163,7 +163,7 @@ function handleFooChange(event) {
 
 # useRef
 
-```
+```jsx
 const fooRef = useRef()
 const barRef = useRef()
 const bazRef = useRef()
@@ -174,7 +174,7 @@ useEffect(() => {
 }, [])
 ```
 
-```
+```jsx
 function keyPressHandle(event) {
   if (event.keyCode === 13) {
     if (event.targe.id === "fooInput") {
@@ -190,7 +190,7 @@ function keyPressHandle(event) {
 }
 ```
 
-```
+```jsx
 <input
   ref={ fooRef }
   onKeyDown={ keyPressHandle }
@@ -215,7 +215,7 @@ function keyPressHandle(event) {
 
 # Forwarding refs
 
-```
+```jsx
 const forwardingRef = useRef(null)
 
 useEffect(() => {
@@ -237,7 +237,7 @@ function fooKeyDownHandle(event) {
 ```
 
 
-```
+```jsx
 function Input({ onKeyDownHandle, placeholderLabel }, forwardedRef) {
   return (
     <input
@@ -252,7 +252,7 @@ const ForwardedInput = React.forwardRef(Input)
 export default ForwardedInput
 ```
 
-```
+```jsx
 const forwardingRef = React.createRef()
 <FancyButton ref={forwardingRef}>Click me!</FancyButton>
 
