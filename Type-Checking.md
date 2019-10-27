@@ -32,8 +32,24 @@ function onClickHandle() {
 
 # Flow
 
-```jsx
+### yarn add -D flow-bin
 
+```json
+"scripts": {
+  "flow": "flow"
+},
+```
+
+### npm run flow init
+
+```jsx
+import * as React from 'react'
+
+type MyCompProps = {
+  name:string,
+  age?:Number,
+  children:React.Node
+}
 ```
 
 # TypeScript
