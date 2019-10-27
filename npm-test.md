@@ -12,8 +12,9 @@ yarn add @testing-library/react react-test-renderer jest-dom
 import React from 'react'
 import ReactDom from 'react-dom'
 import Button from './../button'
-import { render } from '@testing-library/react'
+import { render, cleanup } from '@testing-library/react'
 import "jest-dom/extend-expect"
+import renderer form 'react-test-renderer'
 ```
 
 ```
@@ -31,6 +32,12 @@ it ("renders button correctly", () => {
 })
 ```
 
+```
+it ("matches snapshot", () => {
+  const tree = renderer.create(<Button label="save"></Button>).toJSON()
+  expect(tree).toMatchSnapshot()
+})
+```
 
 
 
