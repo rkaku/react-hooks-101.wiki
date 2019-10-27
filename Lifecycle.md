@@ -99,15 +99,21 @@ const [height, width] = useDim(valEl, val)
 # useCustomFetch
 
 ```
+const [url, setUrl] = useState(null)
+const [loading, error, data] = useCustomFetch(url)
+
 function getFolowers(event) {
-  if
+  if (event.key === 'Enter') {
+    setUrl('https://api.github.com/users/' + e.target.value)
+  }
+}
 ```
 
 ```
 function useCustomFetch() {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [data, setData] = useState(null)
 
   async function customFetch(url) {
     try {
@@ -124,7 +130,9 @@ function useCustomFetch() {
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
-      customFetch(url)
+      if (url) {
+        customFetch(url)
+      }
     }, 3000)
   }, [url])
 
