@@ -36,6 +36,7 @@ function User({ match }) {
   render={({ match }) => {
     return loggedIn ? (
       <h1>{ match.params.id }</h1>
+      // <User match={ match } /> ??
     ) : (
       <Render to="/" />
     )
@@ -43,8 +44,45 @@ function User({ match }) {
 />
 ```
 
+# Prompt
 
+```
+<ul className="ul-style">
+<li className="li-style">
 
+<input
+  type="text"
+  value="name"
+  onChange={ handleNameChange }
+/>
+
+<Prompt
+  when={ loggedIn && !name }
+  message={(location) => {
+    return location.pathname.startWith('/user')
+  }}
+>
+</Prompt>
+```
+
+```
+.ul-style {
+  display: flex;
+  flex-direction: row;
+}
+
+.li-style {
+  width: 200px;
+  list-style-type: none;
+  border: 1px solid gray;
+  padding: 5px;
+}
+
+.button {
+  width: 100px;
+  padding: 5px;
+}
+```
 
 
 
