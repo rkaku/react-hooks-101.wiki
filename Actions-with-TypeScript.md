@@ -1,4 +1,12 @@
-# actionTypes.ts
+- actions
+  - types
+  - creators
+    - App.ts
+  - creatorsToActions
+  - reducers
+    - App.ts
+
+# actions / types.ts
 
 ```tsx
 export = {
@@ -7,10 +15,10 @@ export = {
 } as const
 ```
 
-# actionCreators.ts
+# actions / creators / App.ts
 actionTypes > actionCreators >> types
 ```tsx
-import types from 'actionTypes'
+import types from '../types'
 
 export const increment = () => {
   return { type: types.INCREMENT }
@@ -21,23 +29,23 @@ export const setCount = (amount: number) => {
 }
 ```
 
-# creatorsToActions.ts
+# actions / creatorsToActions.ts
 
 ```tsx
 type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
 export type creatorsToActions<T> = Unbox<ReturnTypes<T>>
 ```
 
-# reducer.ts
+# actions / reducers / App.ts
 actionTypes > rducer >> types
 
 actionCreators > reducer >> * as creators
 
 creatorsToActions > reducer >> { creatorsToActions }
 ```tsx
-import types from 'actionTypes'
-import * as creators from './actionCreators'
-import { creatorsToActions } from './creatorsToActions'
+import types from '../types'
+import * as creators from '../creators/App'
+import { creatorsToActions } from '../creatorsToActions'
 
 type State = {
   count: number,
@@ -64,14 +72,14 @@ const reducer(state: State, action: Actions): State {
 export { reducer, initialState }
 ```
 
-# App.tsx
+# pages / App.tsx
 reducer > App >> { reducer, initialState }
 
 actionCreator > App >> { increment }
 ```tsx
 import React, { useReducer, useMemo, useCallback } from 'react'
-import { reducer, initialState } from './reducer'
-import { increment, setCount } from './actionsCreators'
+import { reducer, initialState } from '../actions/reducers/App'
+import { increment, setCount } from '../actions/creators/App'
 
 type Props = {
   countLabel: string,
