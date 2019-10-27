@@ -29,5 +29,36 @@ useEffect(() => {
   return () => {
     window.removeEventLister("mousemove", mousemoveHandle)
   }
+})
+```
+
+# Async Await
+
+```
+const initProfile = {
+  followers: null,
+  publicRepos: null
+}
+
+
+const [profile, getProfile] = useState(initProfile)
+
+async function getProfile() {
+  const response = await fetch('url')
+  const json = await response.json()
+
+  setProfile({
+    followers: json.followers,
+    publicRepos: json.public_repos
+  })
 }
 ```
+
+
+
+
+
+
+
+
+
