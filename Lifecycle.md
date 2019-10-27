@@ -54,7 +54,17 @@ async function getProfile() {
 }
 ```
 
+# usePrevious
 
+```
+function usePrevious(value) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    ref.current = value
+  })
+}
+```
 
 
 
