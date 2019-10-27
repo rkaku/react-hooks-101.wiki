@@ -1,6 +1,6 @@
 # useRef
 
-```
+```jsx
 const App = () => {
 
   const input = useRef(null)
@@ -18,7 +18,7 @@ const App = () => {
 
 # useState
 
-```
+```jsx
 const [state , setState] = useState(props)
 
 const { foo, bar } = state
@@ -37,7 +37,7 @@ const reset = () => { setState(props) }
 
 # useEffect
 
-```
+```jsx
 useEffect(() => { console.log(('componentDidMount or componentDidUpdate') })
 
 useEffect(() => { console.log(('componentDidMount') }, [])
@@ -47,14 +47,14 @@ useEffect(() => { console.log(('callback for foo') }, [foo])
 
 # useReducer
 
-```
+```jsx
 const [state, dispatch] = useReducer(reducer, initialState, initializeMethod)
 
 
 dispatch({ type: 'ACTION_TYPE', baz })
 ```
 
-```
+```jsx
 function useReducer(reducer, initialState) {
   const [state, setState] = useState(initialState)
 
@@ -69,7 +69,7 @@ function useReducer(reducer, initialState) {
 
 # useContext
 
-```
+```jsx
 import { createContext } from 'react'
 
 const AppContext = createContext()
@@ -77,7 +77,7 @@ const AppContext = createContext()
 export default AppContext
 ```
 
-```
+```jsx
 <AppContext.Provider value={{ state, dispatch }}>
 
 
@@ -86,7 +86,7 @@ const { state, dispatch } = useContext(AppContext)
 
 # Redux with Hooks
 
-```
+```jsx
 import { combineReducers } from 'redux'
 
 import fooReducer from './foo'
@@ -94,7 +94,7 @@ import fooReducer from './foo'
 export default combineReducers({ fooReducer })
 ```
 
-```
+```jsx
 const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)
 
 × state => => => ○ state.fooReducer
@@ -108,13 +108,13 @@ const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMeth
 
 `<ApolloProvider client={ client }>`
 
-```
+```jsx
 const { loading, error, data } = 
 
   useQuery(GraphQL, { variables: QUERY_VARIABLES, pollInterval: 500 })
 ```
 
-```
+```jsx
 const { loading, error, data, refetch, networkStatus } = 
 
   useQuery(GraphQL, { variables: QUERY_VARIABLES, notifyOnNetworkStatusChange: true })
@@ -130,7 +130,7 @@ if (error) return `Error! ${error}`
 <button onClick={() => refetch()}>Refetch!</button>
 ```
 
-```
+```jsx
 const [dog, setDog] = useState(null)
 const [getDog, { loading, data }] = useLazyQuery(GET_DOG_PHOTO)
 
@@ -144,7 +144,7 @@ if (data && data.dog) setDog(data.dog);
 
 # useMutation
 
-```
+```jsx
 let input
 const [addTodo, { data }] = useMutation(ADD_TODO);
 
@@ -160,7 +160,7 @@ const [addTodo, { data }] = useMutation(ADD_TODO);
   <button type="submit">Add Todo</button>
 ```
 
-```
+```jsx
 const { loading, error, data } = useQuery(GET_TODOS)
 const [updateTodo] = useMutation(UPDATE_TODO)
 
@@ -168,7 +168,7 @@ const [updateTodo] = useMutation(UPDATE_TODO)
 updateTodo({ variables: { id, type: input.value } })
 ```
 
-```
+```jsx
 const [addTodo] = useMutation(
     ADD_TODO,
     {
@@ -179,7 +179,7 @@ const [addTodo] = useMutation(
     }
 ```
 
-```
+```jsx
 const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMutation(UPDATE_TODO)
 
 { mutationLoading && <p>Loading...</p> }
@@ -187,7 +187,7 @@ const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMuta
 ```
 
 
-```
+```jsx
 // variables
 
 { [key: string]: any }
@@ -203,7 +203,7 @@ const [updateTodo, { loading: mutationLoading, error: mutationError }] = useMuta
 
 # readFragment
 
-```
+```jsx
 const client = new ApolloClient({
   ...,
   cache: new InMemoryCache({
@@ -213,7 +213,7 @@ const client = new ApolloClient({
 })
 ```
 
-```
+```jsx
 const todo = client.readFragment({
   id: '5',
   fragment: gql`
@@ -228,7 +228,7 @@ const todo = client.readFragment({
 
 # writeFragment
 
-```
+```jsx
 client.writeFragment({
   id: '5',
   fragment: gql`
@@ -242,7 +242,7 @@ client.writeFragment({
 })
 ```
 
-```
+```jsx
 const query = gql`
   query MyTodoAppQuery {
     todos {
@@ -274,7 +274,7 @@ client.writeQuery({
 
 # fetchMore
 
-```
+```jsx
 const FEED_QUERY = gql`
   query Feed($type: FeedType!, $offset: Int, $limit: Int) {
     currentUser {
@@ -321,7 +321,7 @@ const FeedWithData = ({ match }) => (
 
 # @connection
 
-```
+```jsx
 const query = gql`
   query Feed($type: FeedType!, $offset: Int, $limit: Int) {
     feed(type: $type, offset: $offset, limit: $limit) @connection(key: "feed", filter: ["type"]) {
@@ -350,7 +350,7 @@ client.writeQuery({
 
 # cacheRedirects
 
-```
+```jsx
 query ListView {
   books {
     __typename
