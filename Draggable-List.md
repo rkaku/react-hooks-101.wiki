@@ -43,6 +43,9 @@ function onDragOverHandle(index) {
             onDragStartHandle(event, index)
           }
         </div>
+      </li>
+    )
+  }
 }
 ```
 
