@@ -2,7 +2,6 @@
   - types
   - creators
     - App.ts
-  - creatorsToActions
   - reducers
     - App.ts
 
