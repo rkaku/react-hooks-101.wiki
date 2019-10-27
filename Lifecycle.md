@@ -1,6 +1,6 @@
 # useEffect
 
-```
+```jsx
 const [time, setTime] = useState(Date)
 
 useEffect(() => {
@@ -14,7 +14,7 @@ useEffect(() => {
 })
 ```
 
-```
+```jsx
 const [xy, setXY] = useState(initXY)
 
 function mousemoveHandle(event) {
@@ -34,7 +34,7 @@ useEffect(() => {
 
 # Async Await
 
-```
+```jsx
 const initProfile = {
   followers: null,
   publicRepos: null
@@ -56,7 +56,7 @@ async function getProfile() {
 
 # usePrevious
 
-```
+```jsx
 function usePrevious(value) {
   const ref = useRef(null)
 
@@ -68,7 +68,7 @@ function usePrevious(value) {
 
 # useLayoutEffect
 
-```
+```jsx
 function useDim(el, val) {
   const [height, setHeight] = useState(0)
   const [width, setWidth] = useState(0)
@@ -83,14 +83,14 @@ function useDim(el, val) {
 }
 ```
 
-```
+```jsx
 const [val, setVal] = useState(2)
 const valEl = useRef(null)
 
 const [height, width] = useDim(valEl, val)
 ```
 
-```
+```jsx
 <h1>Height: { height }, Width: { width }</h1>
 <div ref={ valEl }>{ val }</div>
 <button onClick={ () => setVal(val * 10) }>x10</button>
@@ -98,7 +98,7 @@ const [height, width] = useDim(valEl, val)
 
 # useCustomFetch
 
-```
+```jsx
 const [url, setUrl] = useState(null)
 const [loading, error, data] = useCustomFetch(url)
 
@@ -109,7 +109,7 @@ function getFolowers(event) {
 }
 ```
 
-```
+```jsx
 function useCustomFetch() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -141,7 +141,7 @@ function useCustomFetch() {
 }
 ```
 
-```
+```jsx
 { loading && url && <div>Loading...</div> }
 
 { error && <div>Error: { error }</div> }
