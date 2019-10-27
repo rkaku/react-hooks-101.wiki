@@ -1,7 +1,8 @@
 - pages
-- components
 - actions
-- contexts
+- types
+- components
+- hooks
 
 # Props
 
