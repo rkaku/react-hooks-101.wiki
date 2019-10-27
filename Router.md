@@ -47,13 +47,22 @@ function User({ match }) {
 # Prompt
 
 ```
+const [loggedIn, setLoggedIn] = useState(false)
+const [name, setName] = useState("")
+
+function onChangeHandle(event) {
+  setName(event.target.value)
+}
+```
+
+```
 <ul className="ul-style">
 <li className="li-style">
 
 <input
   type="text"
   value="name"
-  onChange={ handleNameChange }
+  onChange={ onChangeHandle }
 />
 
 <Prompt
@@ -61,8 +70,7 @@ function User({ match }) {
   message={(location) => {
     return location.pathname.startWith('/user')
   }}
->
-</Prompt>
+/>
 ```
 
 ```
