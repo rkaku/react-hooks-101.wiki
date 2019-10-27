@@ -1,4 +1,6 @@
-### rfc / cmmb / clg
+```tsx
+rfc / cmmb / clg
+```
 
 ##### shift + command + p
 
@@ -54,7 +56,7 @@ const addTodo = (text:string):void => {
       >
         { todo.text }
       </div>
-      <button type='button' onClick={ () => completeTodo(index) }>
+      <button type='button' onClick={ ():void => completeTodo(index) }>
         { ' ' }
         { todo.complete ? 'Imcomplete' : 'Complete' }
         { ' ' }
@@ -83,11 +85,11 @@ const removeTodo = { index:number }:void = {
 ```tsx
 <button
   type='button'
-  onClick={ () => removeTodo(index) }>
+  onClick={ ():void => removeTodo(index) }>
 >
 &times;
 </button>
-
+```
 
 
 
