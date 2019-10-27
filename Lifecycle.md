@@ -96,6 +96,45 @@ const [height, width] = useDim(valEl, val)
 <button onClick={ () => setVal(val * 10) }>x10</button>
 ```
 
+# useCustomFetch
+
+```
+function getFolowers(event) {
+  if
+```
+
+```
+function useCustomFetch() {
+  const [data, setData] = useState(null)
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  async function customFetch(url) {
+    try {
+      let response = await fetch(url)
+      let json = await response.json()
+      setData({ json })
+      setLoading(false)
+    },
+    catch(error) {
+      setError(error)
+      setLoading(false)
+    }
+  }
+  useEffect(() => {
+    setLoading(true)
+    setTimeout(() => {
+      customFetch(url)
+    }, 3000)
+  }, [url])
+
+  return [loading, error, data]
+}
+```
+
+
+
+
 
 
 
