@@ -68,7 +68,7 @@ function onChangeHandle(event) {
 <Prompt
   when={ loggedIn && !name }
   message={(location) => {
-    return location.pathname.startWith('/user') ? true : "Are you sure to leave?"
+    return location.pathname.startWith('/user') ? true : "Are you sure?"
   }}
 />
 ```
