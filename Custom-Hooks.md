@@ -1,6 +1,6 @@
 # Higher Order Component
 
-```js
+```jsx
 const HigherOrderComponent = BaseComponent => props {
   const addProps = { style: { color: "green" } }
   const newProps = { ...props, ...addProps }
@@ -8,7 +8,7 @@ const HigherOrderComponent = BaseComponent => props {
 }
 ```
 
-```js
+```jsx
 const HigherOrderComponent = BaseComponent => props {
   delete props.style
   const newProps = { ...props }
@@ -18,7 +18,7 @@ const HigherOrderComponent = BaseComponent => props {
 
 # React
 
-```js
+```jsx
 const React = (function() {
   let _val
 
@@ -42,7 +42,7 @@ const React = (function() {
 })()
 ```
 
-```js
+```jsx
 function AppComp() {
   const [age, setAge] = React.useState(21)
   return {
@@ -56,7 +56,7 @@ function AppComp() {
 }
 ```
 
-```js
+```jsx
 let App
 App = React.render(AppComp)
 App.ageUp()
@@ -65,7 +65,7 @@ React.render(AgeComp)
 
 # useState
 
-```js
+```jsx
 function useState(init) {
   let _val = init
 
@@ -80,7 +80,7 @@ function useState(init) {
 
 # useReducer
 
-```js
+```jsx
 function useReducer(reducer, initialState) {
   const [state, setState] = useState(initialState)
 
@@ -95,13 +95,13 @@ function useReducer(reducer, initialState) {
 
 # useAxios
 
-```
+```jsx
 
 ```
 
 # Component
 
-```js
+```jsx
 const { loading, error, data } = useAxios(GET)
 
 if (loading) return 'Loading...'
@@ -109,12 +109,12 @@ if (loading) return 'Loading...'
 if (error) return `Error :( ${error}`
 ```
 
-```js
+```jsx
   const [recipientID, setRecipientID] = useState(1)
   const isRecipientOnline = useFriendStatus(recipientID)
 ```
 
-```js
+```jsx
 const [dog, setDog] = useState(null)
 
 const [getDog, { loading, data }] = useLazyAxios(GET_DOG_PHOTO)
