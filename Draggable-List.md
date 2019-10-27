@@ -1,9 +1,9 @@
-```js
+```jsx
 const [list, setList] = useState(initList)
 const [draggedItem, setDraggedItem] = useState(null)
 ```
 
-```js
+```jsx
 function onDragStartHandle(event, index) {
   setDraggedItem(list[index])
 
@@ -13,7 +13,7 @@ function onDragStartHandle(event, index) {
 }
 ```
 
-```js
+```jsx
 function onDragOverHandle(index) {
   const draggedOverItem = list[index]
 
@@ -27,7 +27,7 @@ function onDragOverHandle(index) {
 }
 ```
 
-```js
+```jsx
 {
   list.map(item, index) => {
     return (
@@ -51,7 +51,7 @@ function onDragOverHandle(index) {
 
 # Array.splice()
 
-```js
+```jsx
 const deletedItems = array.splice(start, deleteCount, item)
 ```
 
