@@ -66,6 +66,16 @@ function usePrevious(value) {
 }
 ```
 
+# useLayoutEffect
+
+```
+function useDim(el, val) {
+  useLayoutEffect(() => {
+    let boundingBox = el.current.getBoundingClientRect()
+    console.log(JSON.stringify.(boundingBox))
+  }, [val])
+}
+```
 
 
 
