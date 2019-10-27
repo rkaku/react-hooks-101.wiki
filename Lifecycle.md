@@ -104,7 +104,7 @@ const [loading, error, data] = useCustomFetch(url)
 
 function getFolowers(event) {
   if (event.key === 'Enter') {
-    setUrl('https://api.github.com/users/' + e.target.value)
+    setUrl('https://api.github.com/users/' + event.target.value)
   }
 }
 ```
@@ -127,6 +127,7 @@ function useCustomFetch() {
       setLoading(false)
     }
   }
+
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
@@ -138,6 +139,16 @@ function useCustomFetch() {
 
   return [loading, error, data]
 }
+```
+
+```
+{ loading && url && <div>Loading...</div> }
+
+{ error && <div>Error: { error }</div> }
+
+{ !loading && data && data.json && data.json.getFollowers && (
+  <div>followers: { data.json.followers }</div>
+)}
 ```
 
 
