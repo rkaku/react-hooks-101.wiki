@@ -24,6 +24,7 @@ type formElem = React.FormEvent<HTMLFromElement>
 
 const handleSubmit = (event:FormElem):void => {
   event.preventDefault()
+  addTodo(value)
   setValue('')
 }
 ```
@@ -38,8 +39,34 @@ const [todos, setTodos] = useState<ITodo>([])
 ```
 
 ```tsx
-const addTodo = (text:string) => {
+const addTodo = (text:string):void => {
   const newTodos:ITodo[] = [..todos, { text, complete: false }]
+  setTodos(newTodos)
+}
+```
+
+```tsx
+{
+  todos.map((todo:ITodo, index:number) => (
+    <Fragment key={ index }>
+      <div>{ todo.text }</div>
+      <button type='button' onClick={ () => completeTodo(index) }
+    </Fragment>
+  ))
+}
+```
+
+```tsx
+const completeTodo = (index:number):void => {
+  const newTodos:ITodo[] = todos
+  newTodos[index].complete = !newTodos[index].complete
+  setTodos(newTodos)
+}
+```
+
+```tsx
+
+```
 
 
 
