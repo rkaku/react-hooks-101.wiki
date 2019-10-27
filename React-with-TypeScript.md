@@ -1,8 +1,4 @@
-### rfc
-
-### cmmb
-
-### clg
+### rfc  cmmb  clg
 
 ### shift + command + p
 
@@ -50,9 +46,11 @@ const addTodo = (text:string):void => {
   todos.map((todo:ITodo, index:number) => (
     <Fragment key={ index }>
       <div>{ todo.text }</div>
-      <button type='button' onClick={ () => completeTodo(index) }
+      <button type='button' onClick={ () => completeTodo(index) }>
+        { todo.complete ? 'Imcomplete' : 'Complete' }
+      </button>
     </Fragment>
-  ))
+   ))
 }
 ```
 
