@@ -1,6 +1,6 @@
 # actionTypes.ts
 
-```
+```tsx
 export = {
   INCREMENT: 'INCREMENT',
   SET_COUNT: 'SET_COUNT'
@@ -9,7 +9,7 @@ export = {
 
 # actionCreators.ts
 actionTypes > actionCreators >> types
-```
+```tsx
 import types from 'actionTypes'
 
 export const increment = () => {
@@ -23,7 +23,7 @@ export const setCount = (amount: number) => {
 
 # creatorsToActions.ts
 
-```
+```tsx
 type Unbox<T> = T extends { [K in keyof T]: infer U } ? U : never
 export type creatorsToActions<T> = Unbox<ReturnTypes<T>>
 ```
@@ -34,7 +34,7 @@ actionTypes > rducer >> types
 actionCreators > reducer >> * as creators
 
 creatorsToActions > reducer >> { creatorsToActions }
-```
+```tsx
 import types from 'actionTypes'
 import * as creators from './actionCreators'
 import { creatorsToActions } from './creatorsToActions'
@@ -68,7 +68,7 @@ export { reducer, initialState }
 reducer > App >> { reducer, initialState }
 
 actionCreator > App >> { increment }
-```
+```tsx
 import React, { useReducer, useMemo, useCallback } from 'react'
 import { reducer, initialState } from './reducer'
 import { increment, setCount } from './actionsCreators'
