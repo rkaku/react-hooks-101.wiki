@@ -2,14 +2,14 @@
 
 # Route
 
-```
+```jsx
 <BrouserRouter>
 <Route path="/" exact component={ Home } />
 <Route path="/about" exact component={ About } />
 <Route path="/user/:id" exact component={ User } />
 ```
 
-```
+```jsx
 function User({ match }) {
   return <h1>ID: { match.params.id }</h1>
 }
@@ -17,7 +17,7 @@ function User({ match }) {
 
 # NavLink
 
-```
+```jsx
 <BrouserRouter>
 <NavLink
   className="App-link"
@@ -30,7 +30,7 @@ function User({ match }) {
 
 # Redirect
 
-```
+```jsx
 <Route
   path="/user/:id" exact
   render={({ match }) => {
@@ -46,7 +46,7 @@ function User({ match }) {
 
 # Prompt
 
-```
+```jsx
 const [loggedIn, setLoggedIn] = useState(false)
 const [name, setName] = useState("")
 
@@ -55,7 +55,7 @@ function onChangeHandle(event) {
 }
 ```
 
-```
+```jsx
 <ul className="ul-style">
 <li className="li-style">
 
@@ -73,7 +73,7 @@ function onChangeHandle(event) {
 />
 ```
 
-```
+```scss
 .ul-style {
   display: flex;
   flex-direction: row;
