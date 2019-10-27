@@ -1,4 +1,4 @@
-### rfc  cmmb  clg
+### rfc / cmmb / clg
 
 ##### shift + command + p
 
