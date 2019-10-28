@@ -1,9 +1,23 @@
 - pages
+  - App.tsx
 - actions
+  - types
+    - App.ts
+  - creators
+    - App.ts
+  - reducers
+    - App.ts
 - types
-  - creatorsToActions
+  - creatorsToActions.ts
 - components
+  - layout
+    - header.ts
+    - footer.ts
 - hooks
+  - contexts
+    - App.ts
+  - rest
+    - App.ts
 
 # yarn add react-styleguidist
 
