@@ -72,9 +72,9 @@ function useReducer(reducer, initialState) {
 ```jsx
 import { createContext } from 'react'
 
-const AppContext = createContext()
+const AppContext = createContext({})
 
-export default AppContext
+export AppContext
 ```
 
 ```jsx
