@@ -50,11 +50,11 @@ type State = {
 
 type Actions = creatorsToActions<typeof creators>
 
-const initialState = (injects?: Partial<State>): State {
+function initialState = (injects?: Partial<State>): State {
   return { count: 0, unit: 'pt', ...injects }
 }
 
-const reducer(state: State, action: Actions): State {
+function reducer(state: State, action: Actions): State {
  switch (action.type) {
    case types.INCREMENT:
      return { ...state, count: state.count + 1 }
