@@ -1,5 +1,9 @@
 # 'Ricty Diminished', Iosevka, 'Migu 1M'
 
+[Anzai][0]
+
+[0]: http://slamdunk.get0ver.net/anzai/305 "http://slamdunk.get0ver.net/anzai/305"
+
 Apollo Client (React)
 
 [Queries][1]
