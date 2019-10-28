@@ -51,7 +51,7 @@ useEffect(() => { console.log(('callback for foo') }, [foo])
 const [state, dispatch] = useReducer(reducer, initialState(), initializeMethod)
 
 
-dispatch(method())
+dispatch(creator())
 ```
 
 ```jsx
