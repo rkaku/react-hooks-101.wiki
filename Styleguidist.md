@@ -1,3 +1,10 @@
+- pages
+- actions
+- types
+  - creatorsToActions
+- components
+- hooks
+
 # yarn add react-styleguidist
 
 # npx styleguidist server
