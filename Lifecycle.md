@@ -110,7 +110,7 @@ function getFolowers(event) {
 ```
 
 ```jsx
-function useCustomFetch() {
+function useCustomFetch(url) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [data, setData] = useState(null)
@@ -121,7 +121,7 @@ function useCustomFetch() {
       let json = await response.json()
       setData({ json })
       setLoading(false)
-    },
+    }
     catch(error) {
       setError(error)
       setLoading(false)
