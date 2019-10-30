@@ -1,3 +1,5 @@
+[非同期処理にredux-thunkやredux-sagaは必要無い](https://qiita.com/Naturalclar/items/6157d0b031bbb00b3c73)
+
 # useEffect
 
 ```jsx
