@@ -53,7 +53,7 @@ type State = {
 
 type Actions = creatorsToActions<typeof creators>
 
-function initialState = (injects?: Partial<State>): State {
+function initialState(injects?: Partial<State>): State {
   return { count: 0, unit: 'pt', ...injects }
 }
 
