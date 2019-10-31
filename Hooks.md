@@ -99,9 +99,15 @@ const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMeth
 
 × state => => => ○ state.fooReducer
 
-× initialState = {} or []
+x initialState = {} or []
 
-○ initialStateObject = { fooReducer: {} }
+initialStateObject = { fooReducer: {} }
+
+initialState = () => {
+  return {
+    balance: 0
+  }
+}
 ```
 
 # useQuery
