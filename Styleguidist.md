@@ -1,16 +1,16 @@
-- data/
+- components/
+  - Button.tsx
 - pages/
   - Home.tsx
-- store/
+- redux/
   - types/
   - creators/
   - async/
   - reducers/
   - creatorsToActions.ts
-- components/
-  - Button.tsx
+- styles
 - hooks/
-  - contexts/
+- api/
 
 # yarn add react-styleguidist
 
