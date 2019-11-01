@@ -2,7 +2,7 @@
 
 yarn add redux react-redux react-router-dom
 
-# Store
+# Hooks
 
 ```jsx
 import { useSelector, useDispatch } from 'react-redux'
@@ -15,25 +15,10 @@ const dispatch = useDispatch()
 const store = useStore()
 ```
 
-
-# Redux with Hooks
-
-```jsx
-import { combineReducers } from 'redux'
-
-import fooReducer from './foo'
-
-export default combineReducers({ fooReducer })
-```
+# State
 
 ```jsx
-const [state, dispatch] = useReducer(reducer, initialStateObject, initializeMethod)
-
-× state => => => ○ state.fooReducer
-
-x initialState = {} or []
-
-initialStateObject = { fooReducer: {} }
+× state.balance => => => ○ state.fooReducer.balance
 
 initialState = () => {
   return {
@@ -42,3 +27,12 @@ initialState = () => {
 }
 ```
 
+# Combine Reducers
+
+```jsx
+import { combineReducers } from 'redux'
+
+import fooReducer from './foo'
+
+export default combineReducers({ fooReducer })
+```
