@@ -65,7 +65,7 @@ const renderField = (
 );
 ```
 
-# Async Validation Form
+# Asynchronous Blur Validation
 
 ```jsx
 import React from 'react';
@@ -107,4 +107,15 @@ export default reduxForm({
   asyncValidate,
   asyncBlurFields: ['username'],
 })(AsyncValidationForm);
+```
+
+# Asynchronous Change Validation
+
+```js
+export default reduxForm({
+  form: 'asyncValidation', // a unique identifier for this form
+  validate,
+  asyncValidate,
+  asyncChangeFields: ['username']
+})(AsyncValidationForm)
 ```
