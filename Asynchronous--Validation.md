@@ -111,7 +111,7 @@ export default reduxForm({
 
 # Asynchronous Change Validation
 
-```js
+```jsx
 export default reduxForm({
   form: 'asyncValidation', // a unique identifier for this form
   validate,
