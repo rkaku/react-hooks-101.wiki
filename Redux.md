@@ -5,6 +5,9 @@ yarn add redux react-redux react-router-dom
 # Store
 
 ```jsx
+import { useSelector, useDispatch } from 'react-redux'
+
+
 const selector = useSelector(state => state.selector)
 
 const dispatch = useDispatch()
