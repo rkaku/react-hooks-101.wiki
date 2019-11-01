@@ -62,3 +62,18 @@ InitializeFromStateForm = connect(
 
 export default InitializeFromStateForm
 ```
+
+```js
+
+  reduxForm( { form: 'initializeFromState' } )( InitializeFromStateForm )
+
+```
+
+```js
+
+  connect( ( state ) => ( { initialValues: state.account.data // pull initial values from account reducer } ),
+           { load: loadAccount }
+
+  )( InitializeFromStateForm )
+
+```
