@@ -1,7 +1,10 @@
+- api/
 - components/
-  - Button.tsx
+- data/
+- helpers/
+- interfaces/
+- layouts/
 - pages/
-  - Home.tsx
 - redux/
   - types/
   - creators/
@@ -9,8 +12,7 @@
   - reducers/
   - creatorsToActions.ts
 - styles
-- hooks/
-- api/
+- themes
 
 # yarn add react-styleguidist
 
