@@ -1,18 +1,18 @@
-- api/
-- components/
-- data/
-- helpers/
-- interfaces/
-- layouts/
-- pages/
-- redux/
-  - types/
-  - creators/
-  - async/
-  - reducers/
+- api /
+- components /
+- data /
+- helpers /
+- interfaces /
+- layouts /
+- pages /
+- redux /
+  - types /
+  - creators /
+  - async /
+  - reducers /
   - creatorsToActions.ts
-- styles
-- themes
+- styles /
+- themes /
 
 # yarn add react-styleguidist
 
