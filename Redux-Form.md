@@ -104,3 +104,43 @@ class ContactPage extends React.Component {
   }
 }
 ```
+
+# Simple Form
+
+```jsx
+import React from 'react';
+import { Field, reduxForm } from 'redux-form';
+
+const SimpleForm = props => {
+  const { handleSubmit, pristine, reset, submitting } = props;
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="employed">First Name</label>
+        <div>
+          <Field
+            name="firstName"
+            id="employed"
+            component="input"
+            // component="textarea"
+            type="text"
+            // type="email"
+            // type="checkbox"
+            placeholder="First Name"
+          />
+        </div>
+      </div>
+      <div>
+        <button type="submit" disabled={pristine || submitting}>Submit</button>
+        <button type="button" disabled={pristine || submitting} onClick={reset}>
+          Clear Values
+        </button>
+      </div>
+    </form>
+  );
+};
+
+export default reduxForm({
+  form: 'simple', // a unique identifier for this form
+})(SimpleForm);
+```
