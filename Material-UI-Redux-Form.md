@@ -140,12 +140,18 @@ const MaterialUiForm = props => {
       <div>
         <Field name="email" component={renderTextField} label="Email" />
       </div>
+```
+
+```jsx
       <div>
         <Field name="sex" component={renderRadioGroup}>
           <RadioButton value="male" label="male" />
           <RadioButton value="female" label="female" />
         </Field>
       </div>
+```
+
+```jsx
       <div>
         <Field
           name="favoriteColor"
@@ -160,6 +166,9 @@ const MaterialUiForm = props => {
       <div>
         <Field name="employed" component={renderCheckbox} label="Employed" />
       </div>
+```
+
+```jsx
       <div>
         <Field
           name="notes"
