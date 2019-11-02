@@ -116,6 +116,7 @@ const MaterialUiForm = props => {
   return (
     <form onSubmit={handleSubmit}>
       <div>
+
         <button type="submit" disabled={pristine || submitting}>Submit</button>
         <button type="button" disabled={pristine || submitting} onClick={reset}>
           Clear Values
@@ -163,6 +164,9 @@ const MaterialUiForm = props => {
           <MenuItem value="0000ff" primaryText="Blue" />
         </Field>
       </div>
+```
+
+```jsx
       <div>
         <Field name="employed" component={renderCheckbox} label="Employed" />
       </div>
