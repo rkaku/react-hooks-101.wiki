@@ -35,7 +35,7 @@ const reducer = (state = {}, action) => {
 /**
  * Simulates data loaded into this reducer from somewhere
  */
-export const load = data => ({ type: LOAD, data });
+export const loadCreator = data => ({ type: LOAD, data });
 
 export default reducer;
 ```
@@ -46,7 +46,7 @@ export default reducer;
 import React from 'react';
 import { connect } from 'react-redux';
 import { Field, reduxForm } from 'redux-form';
-import { load as loadAccount } from './account';
+import { loadCreator } from './account';
 
 
 const data = {
