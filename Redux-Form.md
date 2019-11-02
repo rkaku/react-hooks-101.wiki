@@ -1,6 +1,6 @@
 [Redux Form Examples](https://redux-form.com/8.2.2/examples/)
 
-### yarn add redux-form
+### yarn add redux-form redux-devtools-extension
 ```js
 import { Values } from "redux-form-website-template";
 import fooForm from "./fooForm";
