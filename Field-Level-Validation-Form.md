@@ -1,4 +1,4 @@
-https://qiita.com/102Design/items/ecb97ec6fbeb1b09a474
+[redux-formでFieldレベルのvalidateをやり方と気をつけること](https://qiita.com/102Design/items/ecb97ec6fbeb1b09a474)
 
 # Parameters
 
