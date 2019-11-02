@@ -50,6 +50,9 @@ const store = createStore(rootReducer)
 ```
 
 ```js
+import { createStore, applyMiddleware, compose } from 'redux';
+
+
 const composeEnhancers =
   typeof window === 'object' &&
   window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ ?   
