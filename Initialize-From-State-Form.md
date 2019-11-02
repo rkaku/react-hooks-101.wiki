@@ -101,10 +101,10 @@ InitializeFromStateForm = reduxForm({
 InitializeFromStateForm = connect(
 
   state => ({
-    initialValues: state.account.data, // pull initial values from account reducer
+    initialValues: state.account.data, // pull initial values from account reducer <- useSelector
   }),
 
-  { load: loadAccount }, // bind account loading action creator
+  { load: loadCreator }, // bind account loading action creator <- useDispatch
 
 )(InitializeFromStateForm);
 ```
