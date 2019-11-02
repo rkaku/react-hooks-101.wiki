@@ -135,9 +135,15 @@ const MaterialUiForm = props => {
           label="First Name"
         />
       </div>
+```
+
+```jsx
       <div>
         <Field name="lastName" component={renderTextField} label="Last Name" />
       </div>
+```
+
+```jsx
       <div>
         <Field name="email" component={renderTextField} label="Email" />
       </div>
