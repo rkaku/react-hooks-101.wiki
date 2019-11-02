@@ -41,7 +41,7 @@ const greaterThan = otherField =>
       : previousValue;
 ```
 
-# 
+# Field Normalizing Form
 
 ```jsx
 const FieldNormalizingForm = props => {
