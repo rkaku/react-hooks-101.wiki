@@ -1,5 +1,4 @@
 - api /
-- components /
 - data /
 - helpers /
 - interfaces /
