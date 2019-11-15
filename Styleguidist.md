@@ -12,8 +12,8 @@
   - creatorsToActions.ts
 - styles /
 - themes /
-- tests
-- mocks
+- tests /
+- mocks /
 
 # yarn add react-styleguidist
 
