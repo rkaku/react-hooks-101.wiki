@@ -3,14 +3,14 @@
 - helpers /
 - interfaces /
 - components /
-- layouts /
 - pages /
-- actions /
-  - types /
-  - creators /
-  - async /
-  - creatorsToActions.ts
+- actionTypes /
+- actionCreators /
+- actionAsync /
+- creatorsToActions
 - reducers /
+  - index
+- Store
 - styles /
 - themes /
 
